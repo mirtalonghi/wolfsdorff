@@ -32,7 +32,7 @@
     "useDark": "Switch to dark mode"
   },
   "home": {
-    "heroAlt": "Surrealist abstract background",
+    "heroAlt": "Artwork by Faiwel Wolfsdorf",
     "label": "Surrealist Artist",
     "quote": "\"The unconscious draws maps that reason does not know.\"",
     "intro": "A chromatic journey from the roots of Warsaw to the light of South America. Discover the surreal universe of Faiwel Wolfsdorf, where the oneiric comes to life.",
@@ -43,7 +43,9 @@
     "featuredBody": "A disciple of unconscious automatism and the psychology of form, Wolfsdorf did not paint what he saw, but what he felt pulsing beneath the surface of reality. His work is an eternal dialogue between color and psyche.",
     "featuredLink": "Read Full Biography",
     "quoteBlock": "\"To create is to set free. My work seeks to capture that precise instant where logical thought yields to pure intuition.\"",
-    "quoteAuthor": "— Faiwel Wolfsdorf"
+    "quoteAuthor": "— Faiwel Wolfsdorf",
+    "bannerCaption": "Series Some Classics",
+    "bannerGoTo": "Show artwork {{n}}"
   },
   "about": {
     "musicPause": "Pause music",

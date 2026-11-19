@@ -3,14 +3,8 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
-import heroBg from '../assets/images/26ba1921c9f74b05bca34da23f9c2a7f.jpeg';
+import HeroBanner from '../components/HeroBanner';
 import featuredWork from '../assets/images/4b.jpeg';
-
-const fadeInUp = {
-  initial: { opacity: 0, y: 40 },
-  animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] }
-};
 
 const pageTransition = {
   initial: { opacity: 0, y: 20 },
@@ -32,14 +26,6 @@ const pageTransition = {
   }
 };
 
-const staggerContainer = {
-  animate: {
-    transition: {
-      staggerChildren: 0.15
-    }
-  }
-};
-
 const Home = () => {
   const { t } = useTranslation();
   return (
@@ -49,58 +35,7 @@ const Home = () => {
       initial="initial"
       animate="animate"
     >
-      {/* Hero Section */}
-      <section className="relative h-[90vh] flex items-center justify-center overflow-hidden">
-        {/* Background Image with Overlay */}
-        <div className="absolute inset-0 z-0">
-          <img
-            src={heroBg}
-            alt={t('home.heroAlt')}
-            className="w-full h-full object-cover opacity-35"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-stone-50/50 via-stone-50/20 to-stone-50 dark:from-stone-950/60 dark:via-stone-950/30 dark:to-stone-950"></div>
-        </div>
-
-        {/* Decorative Elements */}
-        <div className="absolute top-1/4 left-10 w-px h-40 bg-stone-300/50 hidden lg:block dark:bg-stone-600/40" />
-        <div className="absolute top-1/3 right-10 w-px h-60 bg-stone-300/50 hidden lg:block dark:bg-stone-600/40" />
-
-        {/* Content */}
-        <motion.div
-          className="container-custom relative z-10 text-center max-w-4xl mx-auto"
-          variants={staggerContainer}
-          initial="initial"
-          animate="animate"
-        >
-          <motion.span
-            variants={fadeInUp}
-            className="text-xs uppercase tracking-[0.3em] text-stone-500 dark:text-stone-400 block mb-6"
-          >
-            {t('home.label')}
-          </motion.span>
-
-          <motion.h1
-            variants={fadeInUp}
-            className="text-4xl md:text-6xl lg:text-7xl font-serif text-stone-900 dark:text-stone-100 mb-8 leading-tight"
-          >
-            {t('home.quote')}
-          </motion.h1>
-
-          <motion.p
-            variants={fadeInUp}
-            className="mx-auto mb-10 max-w-2xl text-lg leading-relaxed text-stone-600 dark:text-stone-300 md:text-xl md:mb-11"
-          >
-            {t('home.intro')}
-          </motion.p>
-
-          <motion.div variants={fadeInUp}>
-            <Link to="/portfolio" className="btn-primary inline-flex items-center gap-3 group">
-              {t('home.cta')}
-              <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
-            </Link>
-          </motion.div>
-        </motion.div>
-      </section>
+      <HeroBanner />
 
       {/* Featured Work — densidad editorial: más lienzo, texto en columna fija */}
       <section className="bg-white py-14 md:py-16 lg:py-20 dark:bg-stone-950">

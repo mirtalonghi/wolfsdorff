@@ -32,7 +32,7 @@
     "useDark": "Usar tema escuro"
   },
   "home": {
-    "heroAlt": "Fundo abstrato surrealista",
+    "heroAlt": "Obra de Faiwel Wolfsdorf",
     "label": "Artista Surrealista",
     "quote": "\"O inconsciente traça mapas que a razão desconhece.\"",
     "intro": "Uma jornada cromática das raízes de Varsóvia à luz da América do Sul. Descubra o universo surrealista de Faiwel Wolfsdorf, onde o onírico ganha vida.",
@@ -43,7 +43,9 @@
     "featuredBody": "Discípulo do automatismo inconsciente e da psicologia da forma, Wolfsdorf não pintava o que via, e sim o que sentia pulsar sob a superfície da realidade. Sua obra é um diálogo eterno entre cor e psique.",
     "featuredLink": "Ler Biografia Completa",
     "quoteBlock": "\"Criar é libertar. Minha obra busca capturar esse instante preciso em que o pensamento lógico cede lugar à intuição pura.\"",
-    "quoteAuthor": "— Faiwel Wolfsdorf"
+    "quoteAuthor": "— Faiwel Wolfsdorf",
+    "bannerCaption": "Série Alguns Clássicos",
+    "bannerGoTo": "Ver obra {{n}}"
   },
   "about": {
     "musicPause": "Pausar música",
