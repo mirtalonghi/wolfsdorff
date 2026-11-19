@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
+import heroBg from '../assets/images/26ba1921c9f74b05bca34da23f9c2a7f.jpeg';
 
 // Obras elegidas para el banner (serie "Algunos Clásicos").
 // Para cambiar la selección, basta con editar esta lista.
@@ -53,21 +54,14 @@ const HeroBanner = () => {
 
   return (
     <section className="relative isolate flex min-h-[92vh] items-center overflow-hidden bg-stone-950 pb-20 pt-32 md:pt-36">
-      {/* Fondo ambiental: la obra activa, difuminada, tiñe toda la escena */}
+      {/* Imagen de fondo original */}
       <div className="absolute inset-0 -z-10" aria-hidden="true">
-        <AnimatePresence initial={false}>
-          <motion.img
-            key={WORKS[active]}
-            src={WORKS[active]}
-            alt=""
-            className="absolute inset-0 h-full w-full scale-125 object-cover blur-3xl saturate-150"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 0.55 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 1.6, ease: 'easeInOut' }}
-          />
-        </AnimatePresence>
-        <div className="absolute inset-0 bg-gradient-to-r from-stone-950/90 via-stone-950/55 to-stone-950/30" />
+        <img
+          src={heroBg}
+          alt=""
+          className="absolute inset-0 h-full w-full object-cover opacity-70"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-stone-950/90 via-stone-950/50 to-stone-950/20" />
         <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-b from-transparent to-white dark:to-stone-950" />
       </div>
 
