@@ -35,23 +35,31 @@ const ImageLightbox = ({ images, initialIndex = 0, onClose, dots = false }) => {
   const x = useMotionValue(0);
   const y = useMotionValue(0);
 
-  useEffect(() => {
+  // Si el padre cambia la lista de imágenes, se vuelve al índice inicial
+  // (ajuste durante el render, sin efecto extra)
+  const [prevImages, setPrevImages] = useState(images);
+  if (prevImages !== images) {
+    setPrevImages(images);
     setIndex(initialIndex);
-  }, [images]);
+    setZoom(false);
+  }
 
-  useEffect(() => {
+  // Toda navegación pasa por acá: quita el zoom y recentra antes de cambiar
+  const resetView = useCallback(() => {
     setZoom(false);
     x.set(0);
     y.set(0);
-  }, [index]);
+  }, [x, y]);
 
   const goPrev = useCallback(() => {
+    resetView();
     setIndex(i => (i - 1 + images.length) % images.length);
-  }, [images.length]);
+  }, [images.length, resetView]);
 
   const goNext = useCallback(() => {
+    resetView();
     setIndex(i => (i + 1) % images.length);
-  }, [images.length]);
+  }, [images.length, resetView]);
 
   const toggleZoom = () => {
     if (zoom) {
@@ -64,9 +72,7 @@ const ImageLightbox = ({ images, initialIndex = 0, onClose, dots = false }) => {
   };
 
   const navigate = (fn) => {
-    setZoom(false);
-    x.set(0);
-    y.set(0);
+    resetView();
     fn();
   };
 
