@@ -52,7 +52,7 @@ const Layout = ({ children }) => {
         <div className="container-custom py-5 flex min-w-0 justify-between items-center gap-3">
           <Link
             to="/"
-            className="group relative z-50 min-w-0 flex-1 pr-2 font-serif text-lg tracking-[0.15em] sm:text-xl sm:tracking-[0.2em] lg:flex-none lg:shrink-0 lg:pr-0"
+            className="group relative z-50 min-w-0 flex-1 pr-2 font-serif text-base tracking-[0.12em] sm:text-xl sm:tracking-[0.2em] lg:flex-none lg:shrink-0 lg:pr-0"
           >
             <span className="block min-w-0 truncate">
               <span className="text-stone-900 dark:text-stone-100">FAIWEL</span>
