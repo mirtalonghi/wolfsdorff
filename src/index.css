@@ -15,6 +15,14 @@
   html {
     scroll-behavior: smooth;
   }
+
+  /* En celulares todo el sitio se agranda un 12,5 % (texto y espaciados en rem).
+     Se usa % para respetar el tamaño de letra que la persona eligió en su teléfono. */
+  @media (max-width: 767px) {
+    html {
+      font-size: 112.5%;
+    }
+  }
 }
 
 @layer components {
