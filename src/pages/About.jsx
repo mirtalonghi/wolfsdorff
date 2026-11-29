@@ -179,6 +179,8 @@ const About = () => {
             initialIndex={0}
             onClose={() => setShowModal(false)}
             dots
+            fill
+            autoplay={4000}
           />
         )}
       </AnimatePresence>

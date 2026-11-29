@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence, useMotionValue, animate } from 'framer-motion';
-import { X, ChevronLeft, ChevronRight } from 'lucide-react';
+import { X, ChevronLeft, ChevronRight, Play, Pause } from 'lucide-react';
 
 const ZoomInIcon = () => (
   <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -25,10 +25,12 @@ const ZoomOutIcon = () => (
  *   initialIndex  number     índice inicial (default 0)
  *   onClose       () => void
  *   dots          boolean    mostrar indicadores en vez de "x / total" (default false)
+ *   fill          boolean    todas las fotos ocupan el mismo marco, agrandando las chicas (default false)
+ *   autoplay      number     ms entre fotos para pasarlas solas; 0 = apagado (default 0)
  *
  * El padre debe envolver la renderización condicional en <AnimatePresence>.
  */
-const ImageLightbox = ({ images, initialIndex = 0, onClose, dots = false }) => {
+const ImageLightbox = ({ images, initialIndex = 0, onClose, dots = false, fill = false, autoplay = 0 }) => {
   const { t } = useTranslation();
   const [index, setIndex] = useState(initialIndex);
   const [zoom, setZoom] = useState(false);
@@ -71,6 +73,23 @@ const ImageLightbox = ({ images, initialIndex = 0, onClose, dots = false }) => {
     }
   };
 
+  // Pase automático: se reprograma en cada cambio de foto (así un toque manual
+  // reinicia la cuenta) y se frena con pausa o con zoom.
+  const [playing, setPlaying] = useState(autoplay > 0);
+  const autoOn = autoplay > 0 && playing && !zoom && images.length > 1;
+  useEffect(() => {
+    if (!autoOn) return;
+    const id = setTimeout(goNext, autoplay);
+    return () => clearTimeout(id);
+  }, [autoOn, autoplay, index, goNext]);
+
+  // Precarga la siguiente para que el cambio no parpadee
+  useEffect(() => {
+    if (images.length < 2) return;
+    const img = new Image();
+    img.src = images[(index + 1) % images.length];
+  }, [index, images]);
+
   const navigate = (fn) => {
     resetView();
     fn();
@@ -93,7 +112,7 @@ const ImageLightbox = ({ images, initialIndex = 0, onClose, dots = false }) => {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="fixed inset-0 z-50 bg-stone-950/95 flex items-center justify-center"
+      className="fixed inset-0 z-[60] bg-stone-950/95 flex items-center justify-center"
       onClick={onClose}
     >
       <button
@@ -118,7 +137,9 @@ const ImageLightbox = ({ images, initialIndex = 0, onClose, dots = false }) => {
             src={images[index]}
             alt=""
             draggable={false}
-            className={`max-h-[88vh] max-w-[88vw] object-contain select-none ${
+            className={`${fill
+              ? 'h-[min(78vh,720px)] w-[min(88vw,960px)]'
+              : 'max-h-[88vh] max-w-[88vw]'} object-contain select-none ${
               zoom ? 'cursor-grab active:cursor-grabbing' : 'cursor-zoom-in'
             }`}
             style={{ x, y }}
@@ -138,6 +159,17 @@ const ImageLightbox = ({ images, initialIndex = 0, onClose, dots = false }) => {
           </button>
         </motion.div>
       </AnimatePresence>
+
+      {multiple && autoplay > 0 && (
+        <button
+          onClick={(e) => { e.stopPropagation(); setPlaying(p => !p); }}
+          className="absolute top-5 left-5 flex items-center gap-2 text-white/60 hover:text-white transition-colors z-10 text-xs uppercase tracking-[0.2em]"
+          aria-label={playing ? t('lightbox.pause') : t('lightbox.play')}
+        >
+          {playing ? <Pause size={18} /> : <Play size={18} />}
+          <span className="hidden sm:inline">{playing ? t('lightbox.pause') : t('lightbox.play')}</span>
+        </button>
+      )}
 
       {multiple && (
         <>
@@ -160,12 +192,13 @@ const ImageLightbox = ({ images, initialIndex = 0, onClose, dots = false }) => {
 
       {multiple && (
         dots ? (
-          <div className="absolute bottom-5 left-1/2 -translate-x-1/2 flex gap-3 z-10">
+          <div className="absolute bottom-5 left-1/2 -translate-x-1/2 flex flex-wrap justify-center gap-x-2 gap-y-2 sm:gap-3 w-max max-w-[90vw] z-10">
             {images.map((_, i) => (
               <button
                 key={i}
                 onClick={(e) => { e.stopPropagation(); navigate(() => setIndex(i)); }}
-                className={`w-2.5 h-2.5 rounded-full transition-colors ${
+                aria-label={`${i + 1} / ${images.length}`}
+                className={`w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full transition-colors ${
                   i === index ? 'bg-white' : 'bg-white/40'
                 }`}
               />

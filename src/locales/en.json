@@ -160,6 +160,8 @@
     "zoomIn": "Zoom in",
     "zoomOut": "Zoom out",
     "prev": "Previous",
-    "next": "Next"
+    "next": "Next",
+    "play": "Play",
+    "pause": "Pause"
   }
 }

@@ -160,6 +160,8 @@
     "zoomIn": "Ingrandisci",
     "zoomOut": "Riduci",
     "prev": "Precedente",
-    "next": "Successivo"
+    "next": "Successivo",
+    "play": "Riproduci",
+    "pause": "Pausa"
   }
 }
