@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence, useMotionValue, animate } from 'framer-motion';
 import { X, ChevronLeft, ChevronRight, Play, Pause } from 'lucide-react';
@@ -35,6 +35,8 @@ const ImageLightbox = ({ images, initialIndex = 0, onClose, dots = false, fill =
   const [index, setIndex] = useState(initialIndex);
   const [zoom, setZoom] = useState(false);
   const x = useMotionValue(0);
+  // Si el gesto fue un arrastre, el "toque" que dispara al soltar no debe hacer zoom
+  const dragged = useRef(false);
   const y = useMotionValue(0);
 
   // Si el padre cambia la lista de imágenes, se vuelve al índice inicial
@@ -140,15 +142,27 @@ const ImageLightbox = ({ images, initialIndex = 0, onClose, dots = false, fill =
             className={`${fill
               ? 'h-[min(78vh,720px)] w-[min(88vw,960px)]'
               : 'max-h-[88vh] max-w-[88vw]'} object-contain select-none ${
-              zoom ? 'cursor-grab active:cursor-grabbing' : 'cursor-zoom-in'
+              zoom || multiple ? 'cursor-grab active:cursor-grabbing' : 'cursor-zoom-in'
             }`}
             style={{ x, y }}
             animate={{ scale: zoom ? 3 : 1 }}
             transition={{ duration: 0.35 }}
-            drag={zoom}
-            dragElastic={0.05}
-            dragConstraints={{ left: -1200, right: 1200, top: -800, bottom: 800 }}
-            onTap={toggleZoom}
+            // Con zoom: arrastrar para recorrer la foto.
+            // Sin zoom: deslizar a los lados (dedo o mouse) para pasar de foto.
+            drag={zoom ? true : (multiple ? 'x' : false)}
+            dragElastic={zoom ? 0.05 : 0.5}
+            dragConstraints={zoom
+              ? { left: -1200, right: 1200, top: -800, bottom: 800 }
+              : { left: 0, right: 0 }}
+            onPointerDown={() => { dragged.current = false; }}
+            onDragStart={() => { dragged.current = true; }}
+            onDragEnd={(_, info) => {
+              if (zoom) return;
+              const swipe = Math.abs(info.offset.x) > 60 || Math.abs(info.velocity.x) > 500;
+              if (!swipe) return;
+              if (info.offset.x < 0) goNext(); else goPrev();
+            }}
+            onTap={() => { if (!dragged.current) toggleZoom(); }}
           />
           <button
             className="absolute bottom-3 right-3 bg-black/50 hover:bg-black/70 text-white rounded-full p-1.5 transition-colors z-10"
