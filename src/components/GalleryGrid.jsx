@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import ImageItem from './ImageItem';
+import MasonryColumns from './MasonryColumns';
 import imageSizes from '../data/imageSizes.json';
 
 const BATCH = 24;
@@ -11,28 +11,9 @@ const ratioOf = (src) => {
   return s ? s[0] / s[1] : DEFAULT_RATIO;
 };
 
-// Misma cantidad de columnas que antes: 2 / md:3 / lg:4
-const getColumnCount = () => {
-  if (typeof window === 'undefined') return 2;
-  if (window.matchMedia('(min-width: 1024px)').matches) return 4;
-  if (window.matchMedia('(min-width: 768px)').matches) return 3;
-  return 2;
-};
-
-const useColumnCount = () => {
-  const [count, setCount] = useState(getColumnCount);
-  useEffect(() => {
-    const onResize = () => setCount(getColumnCount());
-    window.addEventListener('resize', onResize);
-    return () => window.removeEventListener('resize', onResize);
-  }, []);
-  return count;
-};
-
 const GalleryGrid = ({ images, galleryKey, onImageClick }) => {
   const [visibleCount, setVisibleCount] = useState(BATCH);
   const sentinelRef = useRef(null);
-  const columnCount = useColumnCount();
 
   // Al cambiar de categoría se vuelve al primer lote (sin efecto extra)
   const [prevKey, setPrevKey] = useState(galleryKey);
@@ -55,20 +36,14 @@ const GalleryGrid = ({ images, galleryKey, onImageClick }) => {
     return () => observer.disconnect();
   }, [hasMore, images.length]);
 
-  // Reparto "masonry": cada foto va a la columna más baja.
-  // Es determinístico y secuencial, así que al sumar un lote nuevo
-  // las fotos que ya estaban NO cambian de columna.
-  const columns = useMemo(() => {
-    const cols = Array.from({ length: columnCount }, () => ({ height: 0, items: [] }));
-    images.slice(0, visibleCount).forEach((src, index) => {
-      const ratio = ratioOf(src);
-      let target = cols[0];
-      for (const c of cols) if (c.height < target.height) target = c;
-      target.items.push({ src, index, ratio });
-      target.height += 1 / ratio; // alto relativo con ancho de columna = 1
-    });
-    return cols;
-  }, [images, visibleCount, columnCount]);
+  const items = useMemo(
+    () => images.slice(0, visibleCount).map((src, index) => ({
+      src,
+      ratio: ratioOf(src),
+      onClick: () => onImageClick(images, index),
+    })),
+    [images, visibleCount, onImageClick]
+  );
 
   return (
     <>
@@ -83,20 +58,8 @@ const GalleryGrid = ({ images, galleryKey, onImageClick }) => {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.35 }}
-          className="flex gap-3 items-start"
         >
-          {columns.map((col, ci) => (
-            <div key={ci} className="flex-1 min-w-0">
-              {col.items.map(({ src, index, ratio }) => (
-                <ImageItem
-                  key={src}
-                  src={src}
-                  ratio={ratio}
-                  onClick={() => onImageClick(images, index)}
-                />
-              ))}
-            </div>
-          ))}
+          <MasonryColumns items={items} />
         </motion.div>
       </AnimatePresence>
 

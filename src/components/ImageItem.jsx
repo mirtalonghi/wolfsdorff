@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 
 // `ratio` = ancho / alto. El contenedor reserva ese espacio desde el inicio,
 // así la grilla no se reacomoda cuando la foto termina de cargar.
-const ImageItem = ({ src, ratio = 4 / 3, onClick }) => {
+const ImageItem = ({ src, alt = '', ratio = 4 / 3, onClick }) => {
   const [loaded, setLoaded] = useState(false);
   return (
     <div
@@ -13,7 +13,7 @@ const ImageItem = ({ src, ratio = 4 / 3, onClick }) => {
       {!loaded && <div className="absolute inset-0 animate-pulse bg-stone-300/40 dark:bg-stone-600/40" />}
       <img
         src={src}
-        alt=""
+        alt={alt}
         loading="lazy"
         decoding="async"
         onLoad={() => setLoaded(true)}
